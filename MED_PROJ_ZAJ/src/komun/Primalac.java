@@ -4,11 +4,14 @@
  */
 package komun;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.PrintWriter;
 import java.net.Socket;
 
 public class Primalac {
+
     private ObjectInputStream in;
 
     public Primalac(Socket skt) {
@@ -19,33 +22,29 @@ public class Primalac {
         }
     }
 
-public synchronized Object primi() {
-try {
-return in.readObject();
-} catch (IOException ex) {
-try (
-FileWriter fw = new FileWriter("server_error.log", true);
-PrintWriter pw = new PrintWriter(fw)
-) {
-pw.println("GRESKA U PRIMALAC.primi()");
-ex.printStackTrace(pw);
-} catch (Exception e) {
-e.printStackTrace();
-}
+    public synchronized Object primi() {
+        try {
+            return in.readObject();
+        } catch (IOException ex) {
+            try (
+                    FileWriter fw = new FileWriter("server_error.log", true); PrintWriter pw = new PrintWriter(fw)) {
+                pw.println("GRESKA U PRIMALAC.primi()");
+                ex.printStackTrace(pw);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
-} catch (ClassNotFoundException ex) {
+        } catch (ClassNotFoundException ex) {
 
-try (
-FileWriter fw = new FileWriter("server_error.log", true);
-PrintWriter pw = new PrintWriter(fw)
-) {
-pw.println("GRESKA U PRIMALAC.primi()");
-ex.printStackTrace(pw);
-} catch (Exception e) {
-e.printStackTrace();
-}
-}
+            try (
+                    FileWriter fw = new FileWriter("server_error.log", true); PrintWriter pw = new PrintWriter(fw)) {
+                pw.println("GRESKA U PRIMALAC.primi()");
+                ex.printStackTrace(pw);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
 
-return null;
-}
+        return null;
+    }
 }
