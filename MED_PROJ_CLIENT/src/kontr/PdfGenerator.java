@@ -9,7 +9,7 @@ import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.pdf.BaseFont;
-import domen.Izvestaj;
+import domen.*;
 
 import javax.swing.*;
 import java.io.ByteArrayOutputStream;
@@ -97,4 +97,146 @@ public class PdfGenerator {
             e.printStackTrace();
         }
     }
+
+    public static void exportOtpusna(Otpusna o) {
+
+    Document document = new Document(PageSize.A4, 36, 36, 100, 100);
+    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+
+    try {
+
+        PdfWriter.getInstance(document, baos);
+
+        Font font10 = FontFactory.getFont(
+                "C:/Windows/Fonts/arial.ttf",
+                BaseFont.IDENTITY_H,
+                true,
+                10
+        );
+
+        document.open();
+
+        // LOGO
+        document.add(new Paragraph("OTPUSNA LISTA"));
+
+        document.add(new Paragraph(
+                "\nPacijent: " + o.getPacijent().getImePrez() + "\n",
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nLečen od: "
+                + o.getLecenOd().format(
+                        DateTimeFormatter.ofPattern("dd.MM.yyyy")
+                ),
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nLečen do: "
+                + o.getLecenDo().format(
+                        DateTimeFormatter.ofPattern("dd.MM.yyyy")
+                ),
+                font10
+        ));
+
+        if (o.getDatumOper() != null) {
+
+            document.add(new Paragraph(
+                    "\nDatum operacije: "
+                    + o.getDatumOper().format(
+                            DateTimeFormatter.ofPattern("dd.MM.yyyy")
+                    ),
+                    font10
+            ));
+        }
+
+        document.add(new Paragraph(
+                "\nUputna dijagnoza: "
+                + o.getUputnaDg() + "\n",
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nOsnovni uzrok hospitalizacije "
+                + "(glavna završna dijagnoza): "
+                + o.getZavrsnaDg() + "\n",
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nPrateće dijagnoze: "
+                + o.getPrateceDg() + "\n",
+                font10
+        ));
+
+        if (o.getOperacija() != null) {
+
+            document.add(new Paragraph(
+                    "\nOperacija: "
+                    + o.getOperacija(),
+                    font10
+            ));
+        }
+
+        document.add(new Paragraph(
+                "\n" + o.getTekstOtpusne() + "\n",
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nOrdinirajući lekar: "
+                + o.getOrdinirajuci().getImePrez(),
+                font10
+        ));
+
+        document.add(new Paragraph(
+                "\nDirektor poliklinike: "
+                + "prof. dr Dejan Škorić",
+                font10
+        ));
+
+        document.close();
+
+        byte[] pdfBytes = baos.toByteArray();
+
+        PDDocument pdf = PDDocument.load(
+                new ByteArrayInputStream(pdfBytes)
+        );
+
+        try {
+
+            PrinterJob job = PrinterJob.getPrinterJob();
+
+            job.setPageable(new PDFPageable(pdf));
+
+            // KREIRANJE SETA ATRIBUTA ZA ŠTAMPU
+            PrintRequestAttributeSet attr =
+                    new HashPrintRequestAttributeSet();
+
+            // Forsiranje jednostrane štampe
+            attr.add(Sides.ONE_SIDED);
+
+            // Prosleđivanje atributa u print metodu
+            job.print(attr);
+
+        } catch (PrinterException ex) {
+
+            ex.printStackTrace();
+
+        } finally {
+
+            pdf.close();
+        }
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Dokument poslat na štampu!"
+        );
+
+    } catch (DocumentException | IOException e) {
+
+        e.printStackTrace();
+    }
+}
 }

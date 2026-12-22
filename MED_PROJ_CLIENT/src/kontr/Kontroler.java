@@ -16,13 +16,13 @@ import komun.*;
  * @author Nemanja
  */
 public class Kontroler {
-    
+
     private static Kontroler kontroler;
     private Socket skt;
     private Primalac rcv;
     private Posiljalac sndr;
-    
-    private Kontroler(){
+
+    private Kontroler() {
         try {
             skt = new Socket("localhost", 9009);
 //            skt = new Socket("192.168.0.23", 9009);
@@ -32,9 +32,11 @@ public class Kontroler {
             System.out.println(ex);
         }
     }
-    
-    public static Kontroler getInstance(){
-        if(kontroler==null) kontroler = new Kontroler();
+
+    public static Kontroler getInstance() {
+        if (kontroler == null) {
+            kontroler = new Kontroler();
+        }
         return kontroler;
     }
 
@@ -55,7 +57,7 @@ public class Kontroler {
         Zahtev req = new Zahtev(Operacija.DODAJ_PACIJENTA, p);
         sndr.salji(req);
         Odgovor o = (Odgovor) rcv.primi();
-        if(o.getEx()!=null){
+        if (o.getEx() != null) {
             return o.getEx();
         }
         return o.getOdg();
@@ -79,10 +81,10 @@ public class Kontroler {
         Zahtev req = new Zahtev(Operacija.DODAJ_ZAKAZAN_TERMIN, zt);
         sndr.salji(req);
         Odgovor o = (Odgovor) rcv.primi();
-        if(o.getEx()!=null){
+        if (o.getEx() != null) {
             return o.getEx();
         }
-        return null; 
+        return null;
     }
 
     public List<ZakazanTermin> filtrirajZakazaneT(LocalDate ld) {
@@ -115,13 +117,13 @@ public class Kontroler {
 
     public Exception dodajIzvestaj(Izvestaj i) {
         Zahtev req = new Zahtev(Operacija.DODAJ_IZVESTAJ, i);
-        System.out.println("Kontroler:"+i.getPac().getSifraPac());
+        System.out.println("Kontroler:" + i.getPac().getSifraPac());
         sndr.salji(req);
         Odgovor o = (Odgovor) rcv.primi();
-        if(o.getEx()!=null){
+        if (o.getEx() != null) {
             return o.getEx();
         }
-        return null; 
+        return null;
     }
 
     public List<Pacijent> filtrirajPacijente(Pacijent pac) {
@@ -142,6 +144,66 @@ public class Kontroler {
         sndr.salji(req);
         Odgovor o = (Odgovor) rcv.primi();
     }
+
+    public List<Otpusna> vratiOtpusne() {
+
+        Zahtev req = new Zahtev(
+                Operacija.VRATI_OTPUSNE,
+                null
+        );
+
+        sndr.salji(req);
+
+        Odgovor o = (Odgovor) rcv.primi();
+
+        return (List<Otpusna>) o.getOdg();
+    }
+
+    public Exception dodajOtpusnu(Otpusna o) {
+
+        Zahtev req = new Zahtev(
+                Operacija.DODAJ_OTPUSNU,
+                o
+        );
+
+        sndr.salji(req);
+
+        Odgovor od = (Odgovor) rcv.primi();
+
+        if (od.getEx() != null) {
+            return od.getEx();
+        }
+
+        return null;
+    }
+
+    public void izmeniOtpusnu(Otpusna o) {
+
+        Zahtev req = new Zahtev(
+                Operacija.IZMENI_OTPUSNU,
+                o
+        );
+
+        sndr.salji(req);
+
+        Odgovor od = (Odgovor) rcv.primi();
+    }
+
+    public List<Otpusna> filtrirajOtpusne(Pacijent pac, Lekar ord) {
+
+        Object[] args = {pac, ord};
+
+        Zahtev req = new Zahtev(
+                Operacija.FILTER_OTPUSNIH,
+                args
+        );
+
+        sndr.salji(req);
+
+        Odgovor o = (Odgovor) rcv.primi();
+
+        return (List<Otpusna>) o.getOdg();
+    }
 }
 
 //    public Exception izmeniKlub(PlivackiKlub p) {
@@ -153,7 +215,6 @@ public class Kontroler {
 //        }
 //        return null;
 //    }
-
 //    public List<PlivackiKlub> filtrirajKlubove(String naziv, Mesto mesto) {
 //        Object[] pom = {naziv,mesto};
 //        Zahtev req = new Zahtev(Operacija.FILTER_KLUBOVE, pom);

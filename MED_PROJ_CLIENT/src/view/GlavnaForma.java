@@ -5,6 +5,7 @@
 package view;
 
 import domen.Izvestaj;
+import domen.Otpusna;
 import javax.swing.ImageIcon;
 
 /**
@@ -34,12 +35,13 @@ public class GlavnaForma extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        btnTermini = new javax.swing.JButton();
+        btnDodajOtpusnu = new javax.swing.JButton();
         btnPacijenti = new javax.swing.JButton();
         btnIzvestaji = new javax.swing.JButton();
         btnDodaj = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         btnDodaj1 = new javax.swing.JButton();
+        btnOtpusne1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(204, 255, 255));
@@ -47,16 +49,15 @@ public class GlavnaForma extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 255, 255));
 
-        btnTermini.setBackground(new java.awt.Color(0, 51, 153));
-        btnTermini.setFont(new java.awt.Font("Segoe UI", 3, 28)); // NOI18N
-        btnTermini.setForeground(new java.awt.Color(255, 255, 255));
-        btnTermini.setText("Termini pregleda");
-        btnTermini.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnTermini.setMaximumSize(new java.awt.Dimension(233, 42));
-        btnTermini.setMinimumSize(new java.awt.Dimension(250, 0));
-        btnTermini.addActionListener(new java.awt.event.ActionListener() {
+        btnDodajOtpusnu.setBackground(new java.awt.Color(0, 51, 153));
+        btnDodajOtpusnu.setFont(new java.awt.Font("Segoe UI", 3, 28)); // NOI18N
+        btnDodajOtpusnu.setForeground(new java.awt.Color(255, 255, 255));
+        btnDodajOtpusnu.setText("Dodaj otpusnu listu");
+        btnDodajOtpusnu.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnDodajOtpusnu.setMinimumSize(new java.awt.Dimension(250, 0));
+        btnDodajOtpusnu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnTerminiActionPerformed(evt);
+                btnDodajOtpusnuActionPerformed(evt);
             }
         });
 
@@ -65,7 +66,6 @@ public class GlavnaForma extends javax.swing.JFrame {
         btnPacijenti.setForeground(new java.awt.Color(255, 255, 255));
         btnPacijenti.setText("Pacijenti");
         btnPacijenti.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnPacijenti.setMaximumSize(new java.awt.Dimension(120, 42));
         btnPacijenti.setMinimumSize(new java.awt.Dimension(250, 0));
         btnPacijenti.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -112,39 +112,56 @@ public class GlavnaForma extends javax.swing.JFrame {
             }
         });
 
+        btnOtpusne1.setBackground(new java.awt.Color(0, 51, 153));
+        btnOtpusne1.setFont(new java.awt.Font("Segoe UI", 3, 28)); // NOI18N
+        btnOtpusne1.setForeground(new java.awt.Color(255, 255, 255));
+        btnOtpusne1.setText("Otpusne liste");
+        btnOtpusne1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnOtpusne1.setMinimumSize(new java.awt.Dimension(250, 0));
+        btnOtpusne1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnOtpusne1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(46, 46, 46)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnDodaj, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
-                    .addComponent(btnDodaj1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnIzvestaji, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnPacijenti, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnTermini, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(btnIzvestaji, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDodaj1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPacijenti, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnOtpusne1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDodajOtpusnu, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(140, 140, 140)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 670, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addGap(74, 74, 74))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(98, 98, 98)
+                .addGap(79, 79, 79)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 451, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 451, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnIzvestaji, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(42, 42, 42)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
                         .addComponent(btnDodaj1, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39)
+                        .addGap(34, 34, 34)
                         .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(46, 46, 46)
+                        .addGap(37, 37, 37)
                         .addComponent(btnPacijenti, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(44, 44, 44)
-                        .addComponent(btnTermini, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(92, Short.MAX_VALUE))
+                        .addGap(27, 27, 27)
+                        .addComponent(btnDodajOtpusnu, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addComponent(btnOtpusne1, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(79, 79, 79))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -176,15 +193,20 @@ public class GlavnaForma extends javax.swing.JFrame {
         fp.setVisible(true);
     }//GEN-LAST:event_btnPacijentiActionPerformed
 
-    private void btnTerminiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTerminiActionPerformed
-        FormaTermini ft = new FormaTermini();
-        ft.setVisible(true);
-    }//GEN-LAST:event_btnTerminiActionPerformed
+    private void btnDodajOtpusnuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajOtpusnuActionPerformed
+        FormaPrikazOtpusne fpo = new FormaPrikazOtpusne(new Otpusna());
+        fpo.setVisible(true);
+    }//GEN-LAST:event_btnDodajOtpusnuActionPerformed
 
     private void btnDodaj1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodaj1ActionPerformed
         FormaBlankoIzvestaj fbi = new FormaBlankoIzvestaj(new Izvestaj());
         fbi.setVisible(true);
     }//GEN-LAST:event_btnDodaj1ActionPerformed
+
+    private void btnOtpusne1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOtpusne1ActionPerformed
+        FormaOtpusne fo = new FormaOtpusne();
+        fo.setVisible(true);
+    }//GEN-LAST:event_btnOtpusne1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -224,9 +246,10 @@ public class GlavnaForma extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDodaj;
     private javax.swing.JButton btnDodaj1;
+    private javax.swing.JButton btnDodajOtpusnu;
     private javax.swing.JButton btnIzvestaji;
+    private javax.swing.JButton btnOtpusne1;
     private javax.swing.JButton btnPacijenti;
-    private javax.swing.JButton btnTermini;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
